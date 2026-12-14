@@ -30,6 +30,16 @@ curl -s -X POST localhost:8000/ask -H "Content-Type: application/json" \
 
 Open http://localhost:8000 for the web page.
 
+## Screenshots
+
+An answered question, with the supporting quote and its source:
+
+![Answered question with citation](docs/web-answered.png)
+
+A question the policies do not cover is refused instead of guessed:
+
+![Refusal when the policies do not cover the question](docs/web-refusal.png)
+
 ### Configuration (environment variables or `.env`)
 
 | Variable | Default | Meaning |
