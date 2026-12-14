@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Q&amp;A Assistant</title>
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --card:#fff; --line:#e7e5e4; --accent:#0f766e; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1c1917; --fg:#f5f5f4; --muted:#a8a29e; --card:#292524; --line:#44403c; --accent:#2dd4bf; --warn:#fbbf24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { color: var(--muted); margin: 0 0 20px; }
+  textarea { width:100%; min-height:84px; padding:12px; border:1px solid var(--line); border-radius:10px;
+             background:var(--card); color:var(--fg); font:inherit; resize:vertical; }
+  .row { display:flex; gap:8px; align-items:center; margin:10px 0 6px; flex-wrap:wrap; }
+  button { font:inherit; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--fg); padding:8px 14px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  @media (prefers-color-scheme: dark) { button.primary { color:#042f2e; } }
+  button:disabled { opacity:.6; cursor:wait; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 20px; }
+  .chips button { font-size:.85rem; padding:4px 10px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:12px; }
+  .badge { display:inline-block; font-size:.75rem; font-weight:700; padding:2px 8px; border-radius:99px; margin-bottom:8px; }
+  .badge.ok { background:var(--accent); color:#fff; } .badge.no { background:var(--warn); color:#fff; }
+  @media (prefers-color-scheme: dark) { .badge.ok, .badge.no { color:#111; } }
+  blockquote { margin:8px 0 0; padding:6px 12px; border-left:3px solid var(--accent); color:var(--muted); font-size:.92rem; }
+  .src { margin-top:12px; font-size:.85rem; font-weight:600; }
+  .err { color:#dc2626; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Company Policy Q&amp;A</h1>
+  <p class="sub">Ask a question about Kestrel Nova Ltd's (fictional) HR, travel, expense and IT policies. Answers cite the policy they come from.</p>
+  <textarea id="q" maxlength="1000" placeholder="e.g. How much paternity leave do I get?"></textarea>
+  <div class="row"><button id="ask" class="primary">Ask</button><span id="status" class="sub"></span></div>
+  <div class="chips" id="chips"></div>
+  <div id="out"></div>
+</main>
+<script>
+const examples = ["How much paternity leave do I get?", "What is the deadline for submitting an expense claim?",
+  "A supplier sent me a gift worth NGN 25,000. Can I keep it?", "Can I bring my dog to the office?"];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+examples.forEach(t => { const b = el("button", "", t); b.onclick = () => { $("q").value = t; ask(); }; $("chips").append(b); });
+$("ask").onclick = ask;
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+
+async function ask() {
+  const question = $("q").value.trim();
+  if (!question) return;
+  $("ask").disabled = true; $("status").textContent = "Thinking…"; $("out").replaceChildren();
+  try {
+    const r = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || ("Error " + r.status));
+    const card = el("div", "card");
+    card.append(el("span", "badge " + (data.answered ? "ok" : "no"), data.answered ? "ANSWERED FROM POLICIES" : "NOT IN THE POLICIES"));
+    card.append(el("div", "", data.answer));
+    if (data.citations.length) card.append(el("div", "src", "Sources"));
+    data.citations.forEach(c => {
+      const name = c.doc_id.replace(/^\d+_/, "").replace(/_/g, " ");
+      card.append(el("blockquote", "", `${c.quote.replace(/\*\*/g, "")}  — ${name}, section ${c.section}`));
+    });
+    $("out").append(card);
+  } catch (e) {
+    $("out").append(el("div", "card err", e.message));
+  } finally { $("ask").disabled = false; $("status").textContent = ""; }
+}
+</script>
+</body>
+</html>

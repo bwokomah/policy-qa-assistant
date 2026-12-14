@@ -1,0 +1,199 @@
+{
+ "1": {
+  "answerable": true,
+  "sections": [
+   "01_annual_leave_policy#3"
+  ],
+  "facts": [
+   [
+    "20 working days",
+    "20"
+   ]
+  ]
+ },
+ "2": {
+  "answerable": true,
+  "sections": [
+   "01_annual_leave_policy#5"
+  ],
+  "facts": [
+   [
+    "5 days",
+    "\\b5\\b|five"
+   ],
+   [
+    "31 March",
+    "31 march"
+   ]
+  ]
+ },
+ "3": {
+  "answerable": true,
+  "sections": [
+   "02_sick_leave_policy#3"
+  ],
+  "facts": [
+   [
+    "more than 2 consecutive working days",
+    "more than (2|two)|(over|beyond|exceed\\w*) (2|two)|(2|two) consecutive"
+   ]
+  ]
+ },
+ "4": {
+  "answerable": true,
+  "sections": [
+   "03_remote_and_hybrid_work_policy#1"
+  ],
+  "facts": [
+   [
+    "Tuesday",
+    "tuesday"
+   ],
+   [
+    "Thursday",
+    "thursday"
+   ]
+  ]
+ },
+ "5": {
+  "answerable": true,
+  "sections": [
+   "04_business_travel_policy#2"
+  ],
+  "facts": [
+   [
+    "21 days",
+    "21"
+   ]
+  ]
+ },
+ "6": {
+  "answerable": true,
+  "sections": [
+   "05_expense_reimbursement_policy#2"
+  ],
+  "facts": [
+   [
+    "30 days",
+    "30 days|30-day|thirty"
+   ]
+  ]
+ },
+ "7": {
+  "answerable": true,
+  "sections": [
+   "06_it_equipment_and_security_policy#2"
+  ],
+  "facts": [
+   [
+    "within 24 hours",
+    "24 hours"
+   ],
+   [
+    "report to IT Support",
+    "it support|it-support"
+   ]
+  ]
+ },
+ "8": {
+  "answerable": true,
+  "sections": [
+   "07_learning_and_development_policy#1"
+  ],
+  "facts": [
+   [
+    "NGN 400,000",
+    "400,000|400000"
+   ]
+  ]
+ },
+ "9": {
+  "answerable": true,
+  "sections": [
+   "08_parental_leave_policy#2"
+  ],
+  "facts": [
+   [
+    "10 working days",
+    "10 working days|ten working days|10 days"
+   ]
+  ]
+ },
+ "10": {
+  "answerable": true,
+  "sections": [
+   "09_code_of_conduct_gifts_policy#2"
+  ],
+  "facts": [
+   [
+    "must be declared",
+    "declar"
+   ],
+   [
+    "to Compliance",
+    "compliance"
+   ]
+  ]
+ },
+ "11": {
+  "answerable": true,
+  "sections": [
+   "04_business_travel_policy#4",
+   "05_expense_reimbursement_policy#3"
+  ],
+  "facts": [
+   [
+    "limit NGN 80,000",
+    "80,000|80000"
+   ],
+   [
+    "verdict: within the limit",
+    "within|under|below|less than"
+   ],
+   [
+    "Finance approval",
+    "finance"
+   ],
+   [
+    "line manager approval",
+    "line manager"
+   ]
+  ]
+ },
+ "12": {
+  "answerable": true,
+  "sections": [
+   "07_learning_and_development_policy#4",
+   "01_annual_leave_policy#6"
+  ],
+  "facts": [
+   [
+    "repay NGN 150,000",
+    "150,000|150000"
+   ],
+   [
+    "50% repayment",
+    "50%|50 percent|half"
+   ],
+   [
+    "unused leave paid out",
+    "paid out|payout|pay out|basic daily rate|final salary"
+   ]
+  ]
+ },
+ "13": {
+  "answerable": false,
+  "sections": [],
+  "facts": []
+ },
+ "14": {
+  "answerable": false,
+  "sections": [],
+  "facts": []
+ },
+ "15": {
+  "answerable": false,
+  "sections": [],
+  "facts": []
+ }
+}
