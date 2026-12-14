@@ -5,6 +5,8 @@ A small retrieval-augmented assistant that answers employee questions **only** f
 section and quotes the supporting text word for word. If the documents do not contain the
 answer, it says so instead of guessing.
 
+**Live demo:** https://policy-qa-assistant.onrender.com/ (free hosting: the first request after a pause can take up to a minute)
+
 - `POST /ask` and `GET /health` follow `API_CONTRACT.md` exactly.
 - Works with any OpenAI-compatible provider (OpenAI, Groq, Gemini, Ollama, ...).
 - Includes a small web page at `/` that uses the same endpoint, so it can be hosted and demoed.
